@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEBGIS Rekreasi Bandung</title>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #f0faff;
+      color: #2c3e50;
+    }
+    header {
+      text-align: center;
+      padding: 15px;
+      background: #7ed6df;
+      color: #2c3e50;
+      font-size: 22px;
+      font-weight: bold;
+      box-shadow: 0px 3px 6px rgba(0,0,0,0.15);
+    }
+    #map {
+      height: 90vh;
+      width: 100%;
+      border-radius: 12px;
+      margin: 10px auto;
+    }
+    .leaflet-popup-content-wrapper {
+      background: #eafaf1;
+      border-radius: 12px;
+      border: 2px solid #7ed6df;
+    }
+    .leaflet-popup-tip {
+      background: #eafaf1;
+    }
+  </style>
+</head>
+<body>
+  <header>🏞️ WEBGIS Tempat Rekreasi di Bandung 🏞️</header>
+  <div id="map"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // Inisialisasi peta di Bandung
+    var map = L.map('map').setView([-6.9147, 107.6098], 12);
+
+    // Tambahkan tile segar (Carto Positron)
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>',
+      subdomains: 'abcd',
+      maxZoom: 19
+    }).addTo(map);
+
+    // Data tempat rekreasi Bandung
+    var tempatRekreasi = [
+      {
+        nama: "Kawah Putih Ciwidey",
+        koordinat: [-7.1661, 107.4021],
+        deskripsi: "Danau kawah vulkanik dengan air berwarna putih kehijauan, salah satu destinasi wisata alam paling populer di Bandung."
+      },
+      {
+        nama: "Dusun Bambu Lembang",
+        koordinat: [-6.7986, 107.5908],
+        deskripsi: "Tempat wisata keluarga dengan restoran, taman, dan wahana bermain di alam terbuka."
+      },
+      {
+        nama: "Farmhouse Lembang",
+        koordinat: [-6.8323, 107.6047],
+        deskripsi: "Wisata bergaya Eropa dengan rumah hobbit, kebun bunga, dan spot foto unik."
+      },
+      {
+        nama: "Trans Studio Bandung",
+        koordinat: [-6.9261, 107.6369],
+        deskripsi: "Taman hiburan indoor terbesar di Indonesia, cocok untuk rekreasi keluarga dan anak-anak."
+      },
+      {
+        nama: "Tangkuban Perahu",
+        koordinat: [-6.7595, 107.6098],
+        deskripsi: "Gunung berapi terkenal dengan kawahnya yang luas, legenda rakyat, dan udara sejuk pegunungan."
+      }
+    ];
+
+    // Tambahkan marker ke peta
+    tempatRekreasi.forEach(function(tempat) {
+      L.marker(tempat.koordinat)
+        .addTo(map)
+        .bindPopup("<b>" + tempat.nama + "</b><br>" + tempat.deskripsi);
+    });
+  </script>
+</body>
+</html>
